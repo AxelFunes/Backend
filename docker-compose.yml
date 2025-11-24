@@ -1,0 +1,240 @@
+version: '3.9'
+
+services:
+  gateway:
+    build:
+      context: ./api-gateway
+    container_name: gateway
+    ports:
+      - "8080:8080"
+    networks:
+      - backend
+    depends_on:
+      keycloak:
+        condition: service_healthy
+    environment:
+      - FLOTA_BASE_URL=http://servicio-flota:8081
+      - LOGISTICA_BASE_URL=http://servicio-logistica:8082
+      - SOLICITUDES_BASE_URL=http://servicio-solicitudes:8083
+      - TARIFAS_BASE_URL=http://servicio-tarifas:8084
+      # JWT configuración para microservicios (dentro de Docker)
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/tp-backend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/tp-backend/protocol/openid-connect/certs
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:20.0.5
+    container_name: keycloak
+    ports:
+      - "8085:8080" # exposición al host
+    networks:
+      - backend
+    environment:
+      - KEYCLOAK_ADMIN=admin
+      - KEYCLOAK_ADMIN_PASSWORD=admin
+      - KEYCLOAK_FRONTEND_URL=http://keycloak:8080   # 👈 ESTA es la clave
+      # sacá o comentá el KC_HOSTNAME_URL que apunta a localhost:8085
+      # - KC_HOSTNAME_URL=http://localhost:8085
+    command:
+      - start-dev
+      - --import-realm
+    volumes:
+      - ./realm-tp-backend.json:/opt/keycloak/data/import/realm-tp-backend.json
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8080/realms/tp-backend/.well-known/openid-configuration" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  servicio-solicitudes:
+    build:
+      context: ./servicio-solicitudes
+    container_name: servicio-solicitudes
+    ports:
+      - "8083:8083"
+    networks:
+      - backend
+    depends_on:
+      bd-solicitudes:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8083/actuator/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - LOGISTICS_SERVICE_URL=http://servicio-logistica:8082
+      - RATES_SERVICE_URL=http://servicio-tarifas:8084
+      - DATABASE_URL=jdbc:postgresql://bd-solicitudes:5432/solicitudes_db
+      - DATABASE_USERNAME=solicitudes_user
+      - DATABASE_PASSWORD=solicitudes_password
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/tp-backend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/tp-backend/protocol/openid-connect/certs
+
+  servicio-logistica:
+    build:
+      context: ./servicio-logistica
+    container_name: servicio-logistica
+    ports:
+      - "8082:8082"
+    networks:
+      - backend
+    depends_on:
+      bd-logistica:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8082/actuator/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - DISTANCE_MATRIX_API_KEY=${DISTANCE_MATRIX_API_KEY}
+      - FLEET_SERVICE_URL=http://servicio-flota:8081
+      - RATES_SERVICE_URL=http://servicio-tarifas:8084
+      - REQUESTS_SERVICE_URL=http://servicio-solicitudes:8083
+      - DATABASE_URL=jdbc:postgresql://bd-logistica:5432/logistics_db
+      - DATABASE_USERNAME=logistics_user
+      - DATABASE_PASSWORD=logistics_password
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/tp-backend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/tp-backend/protocol/openid-connect/certs
+
+  servicio-flota:
+    build:
+      context: ./servicio-flota
+    container_name: servicio-flota
+    ports:
+      - "8081:8081"
+    networks:
+      - backend
+    depends_on:
+      bd-flota:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8081/actuator/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - DATABASE_URL=jdbc:postgresql://bd-flota:5432/fleet_db
+      - DATABASE_USERNAME=fleet_user
+      - DATABASE_PASSWORD=fleet_password
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/tp-backend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/tp-backend/protocol/openid-connect/certs
+
+  servicio-tarifas:
+    build:
+      context: ./servicio-tarifas
+    container_name: servicio-tarifas
+    ports:
+      - "8084:8084"
+    networks:
+      - backend
+    depends_on:
+      bd-tarifas:
+        condition: service_healthy
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8084/actuator/health" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    environment:
+      - DATABASE_URL=jdbc:postgresql://bd-tarifas:5432/rates_db
+      - DATABASE_USERNAME=rates_user
+      - DATABASE_PASSWORD=rates_password
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI=http://keycloak:8080/realms/tp-backend
+      - SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI=http://keycloak:8080/realms/tp-backend/protocol/openid-connect/certs
+
+  # Bases de datos
+  bd-solicitudes:
+    image: postgres:13
+    container_name: bd-solicitudes
+    ports:
+      - "5433:5432"
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: solicitudes_user
+      POSTGRES_PASSWORD: solicitudes_password
+      POSTGRES_DB: solicitudes_db
+    volumes:
+      - requests_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U solicitudes_user -d solicitudes_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  bd-logistica:
+    image: postgres:13
+    container_name: bd-logistica
+    ports:
+      - "5434:5432"
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: logistics_user
+      POSTGRES_PASSWORD: logistics_password
+      POSTGRES_DB: logistics_db
+    volumes:
+      - logistics_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U logistics_user -d logistics_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  bd-flota:
+    image: postgres:13
+    container_name: bd-flota
+    ports:
+      - "5432:5432"
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: fleet_user
+      POSTGRES_PASSWORD: fleet_password
+      POSTGRES_DB: fleet_db
+    volumes:
+      - fleet_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U fleet_user -d fleet_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  bd-tarifas:
+    image: postgres:13
+    container_name: bd-tarifas
+    ports:
+      - "5435:5432"
+    networks:
+      - backend
+    environment:
+      POSTGRES_USER: rates_user
+      POSTGRES_PASSWORD: rates_password
+      POSTGRES_DB: rates_db
+    volumes:
+      - rates_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U rates_user -d rates_db" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  fleet_db_data:
+  requests_db_data:
+  rates_db_data:
+  logistics_db_data:

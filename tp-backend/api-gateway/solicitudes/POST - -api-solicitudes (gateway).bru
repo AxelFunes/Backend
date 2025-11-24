@@ -1,0 +1,40 @@
+meta {
+  name: POST - /api/solicitudes (gateway)
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8080/api/solicitudes
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "ubicacionOrigen": "nueva york",
+    "ubicacionDestino": "colorado",
+    "contenedor":{
+      "identificador":"contenedor2",
+      "volumen": 100,
+      "peso":10
+    },
+    "cliente": {
+      "nombre":"leo",
+      "apellido":"messi",
+      "email":"messi@mail.com"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}

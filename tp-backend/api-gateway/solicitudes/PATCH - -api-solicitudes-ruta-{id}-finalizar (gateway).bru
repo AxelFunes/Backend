@@ -1,0 +1,29 @@
+meta {
+  name: PATCH - /api/solicitudes/ruta/{id}/finalizar (gateway)
+  type: http
+  seq: 3
+}
+
+patch {
+  url: http://localhost:8080/api/solicitudes/ruta/2/finalizar
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "tiempoRealDias": 4
+  }
+}
+
+settings {
+  encodeUrl: true
+}

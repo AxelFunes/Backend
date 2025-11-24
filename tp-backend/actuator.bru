@@ -1,0 +1,19 @@
+meta {
+  name: actuator
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:8083/actuator
+  body: none
+  auth: none
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Actuator del servicio de solicitudes (puede variar según despliegue)
+}

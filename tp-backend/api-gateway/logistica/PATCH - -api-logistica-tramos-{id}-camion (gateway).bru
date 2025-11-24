@@ -1,0 +1,29 @@
+meta {
+  name: PATCH - /api/logistica/tramos/{id}/camion (gateway)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://localhost:8080/api/logistica/tramos/2/camion
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "idCamion":1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,19 @@
+meta {
+  name: GET - /api/logistica/depositos/ubicacion/{idUbicacion} (gateway)
+  type: http
+  seq: 10
+}
+
+get {
+  url: http://localhost:8080/api/logistica/depositos/ubicacion/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

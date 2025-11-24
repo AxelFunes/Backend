@@ -1,0 +1,45 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /api/logistica
+
+spring:
+  application:
+    name: servicio-logistica
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI}
+
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+google:
+  maps:
+    api-key: ${DISTANCE_MATRIX_API_KEY}
+
+services:
+  flota-base-url: ${FLEET_SERVICE_URL:http://localhost:8081}
+  tarifas-base-url: ${RATES_SERVICE_URL:http://localhost:8084}
+  solicitudes-base-url: ${REQUESTS_SERVICE_URL:http://localhost:8080}
+
+# Configuraciones para generación de rutas tentativas
+rutas:
+  # Factor máximo de desvío en tiempo respecto a la ruta directa (A->Z). Ej: 2.0 = hasta 2x el tiempo directo.
+  maxDetourFactor: 8.0
+  # Desvío lateral máximo (km) que se considera razonable para pasar por un depósito fuera de la línea A->Z
+  maxLateralDetourKm: 20.0
+  # Cantidad maxima de depositos por ruta
+  max-depositos-por-ruta: 3

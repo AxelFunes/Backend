@@ -1,0 +1,18 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8085/realms/tp-backend
+
+services:
+  flotaBaseUrl: http://localhost:8081
+  logisticaBaseUrl: http://localhost:8082
+  solicitudesBaseUrl: http://localhost:8083
+  tarifasBaseUrl: http://localhost:8084
+

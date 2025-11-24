@@ -1,0 +1,30 @@
+meta {
+  name: POST - /api/logistica/ubicaciones (gateway)
+  type: http
+  seq: 7
+}
+
+post {
+  url: http://localhost:8080/api/logistica/ubicaciones
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "lat": -31.4,
+    "lon": -64.18
+  }
+}
+
+settings {
+  encodeUrl: true
+}

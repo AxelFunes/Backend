@@ -1,0 +1,56 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /api/logistica
+
+spring:
+  application:
+    name: servicio-logistica
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8085/realms/tp-backend
+
+  datasource:
+    url: jdbc:h2:mem:logisticadb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+    #defer-datasource-initialization: true
+
+  sql:
+    init:
+      mode: never
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+
+google:
+  maps:
+    api-key: ${DISTANCE_MATRIX_API_KEY}
+
+services:
+  flota-base-url: http://localhost:8081/api/flota
+  tarifas-base-url: http://localhost:8084/api/tarifas
+  solicitudes-base-url: http://localhost:8083/api/solicitudes
+
+# Configuraciones para generación de rutas tentativas
+rutas:
+  # Factor máximo de desvío en tiempo respecto a la ruta directa (A->Z). Ej: 2.0 = hasta 2x el tiempo directo.
+  maxDetourFactor: 8.0
+  # Desvío lateral máximo (km) que se considera razonable para pasar por un depósito fuera de la línea A->Z
+  maxLateralDetourKm: 20.0
+  # Cantidad maxima de depositos por ruta
+  max-depositos-por-ruta: 3

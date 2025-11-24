@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          enabled: false
+          issuer-uri: ${SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER_URI}
+
+
+
+
+services:
+  flotaBaseUrl: ${FLOTA_BASE_URL:http://localhost:8081}
+  logisticaBaseUrl: ${LOGISTICA_BASE_URL:http://localhost:8082}
+  solicitudesBaseUrl: ${SOLICITUDES_BASE_URL:http://localhost:8083}
+  tarifasBaseUrl: ${TARIFAS_BASE_URL:http://localhost:8084}
+

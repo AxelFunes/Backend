@@ -1,0 +1,30 @@
+meta {
+  name: POST - /api/logistica/rutas (gateway)
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/logistica/rutas
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "ubicacionOrigen": "Pl. España, X5000 Córdoba",
+    "ubicacionDestino": "Urrutia 923, Cordoba"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

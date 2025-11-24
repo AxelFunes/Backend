@@ -1,0 +1,29 @@
+meta {
+  name: POST - /api/flota/transportistas
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8081/api/flota/transportistas
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "nombre": "TransportistaX"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

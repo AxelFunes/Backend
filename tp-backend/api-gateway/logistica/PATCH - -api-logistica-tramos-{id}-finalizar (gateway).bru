@@ -1,0 +1,19 @@
+meta {
+  name: PATCH - /api/logistica/tramos/{id}/finalizar (gateway)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://localhost:8080/api/logistica/tramos/2/finalizar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

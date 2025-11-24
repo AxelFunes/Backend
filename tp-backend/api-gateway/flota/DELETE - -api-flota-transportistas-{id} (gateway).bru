@@ -1,0 +1,19 @@
+meta {
+  name: DELETE - /api/flota/transportistas/{id} (gateway)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: http://localhost:8080/api/flota/transportistas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

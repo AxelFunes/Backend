@@ -1,0 +1,118 @@
+{
+  "realm": "tp-backend",
+  "enabled": true,
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "sslRequired": "NONE",
+  "clients": [
+    {
+      "clientId": "tp-backend-client",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "*"
+      ],
+      "webOrigins": [
+        "*"
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone"
+      ],
+      "fullScopeAllowed": true
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMINISTRADOR",
+        "description": "Acceso total a la plataforma y gestión de usuarios"
+      },
+      {
+        "name": "CLIENTE",
+        "description": "Registro y seguimiento de solicitudes de transporte"
+      },
+      {
+        "name": "TRANSPORTISTA",
+        "description": "Registro de inicio y fin de tramos asignados"
+      }
+    ],
+    "client": {
+      "tp-backend-client": [
+        {
+          "name": "CLIENTE",
+          "description": "Permite registrar solicitudes y consultar el estado del transporte"
+        },
+        {
+          "name": "TRANSPORTISTA",
+          "description": "Registra inicio y fin de tramo, visualiza tramos asignados"
+        },
+        {
+          "name": "ADMINISTRADOR",
+          "description": "Permisos de operador y gestión completa del sistema"
+        }
+      ]
+    }
+  },
+  "users": [
+    {
+      "username": "admin1",
+      "enabled": true,
+      "email": "admin1@tpbackend.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ADMINISTRADOR"
+      ]
+    },
+    {
+      "username": "cliente1",
+      "enabled": true,
+      "email": "cliente1@tpbackend.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "cliente1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "CLIENTE"
+      ]
+    },
+    {
+      "username": "transportista1",
+      "enabled": true,
+      "email": "transportista1@tpbackend.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "transportista1",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "TRANSPORTISTA"
+      ]
+    }
+  ]
+}

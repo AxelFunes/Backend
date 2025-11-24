@@ -1,0 +1,19 @@
+meta {
+  name: PATCH - /api/logistica/estadias/{id}/finalizar (gateway)
+  type: http
+  seq: 12
+}
+
+patch {
+  url: http://localhost:8080/api/logistica/estadias/1/finalizar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

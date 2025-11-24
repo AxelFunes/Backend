@@ -1,0 +1,19 @@
+meta {
+  name: GET - /api/logistica/depositos (gateway)
+  type: http
+  seq: 9
+}
+
+get {
+  url: http://localhost:8080/api/logistica/depositos
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

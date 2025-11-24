@@ -1,0 +1,30 @@
+meta {
+  name: POST - /api/logistica/estadias (gateway)
+  type: http
+  seq: 11
+}
+
+post {
+  url: http://localhost:8080/api/logistica/estadias
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "idUbicacion":1,
+    "idContenedor":1
+  }
+}
+
+settings {
+  encodeUrl: true
+}

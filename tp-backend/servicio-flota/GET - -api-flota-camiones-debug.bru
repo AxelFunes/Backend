@@ -1,0 +1,19 @@
+meta {
+  name: GET - /api/flota/camiones/debug
+  type: http
+  seq: 3
+}
+
+get {
+  url: http://localhost:8081/api/flota/camiones/debug
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

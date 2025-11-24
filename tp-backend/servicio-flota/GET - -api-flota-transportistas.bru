@@ -1,0 +1,19 @@
+meta {
+  name: GET - /api/flota/transportistas
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8081/api/flota/transportistas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

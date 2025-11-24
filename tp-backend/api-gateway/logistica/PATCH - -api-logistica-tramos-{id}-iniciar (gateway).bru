@@ -1,0 +1,19 @@
+meta {
+  name: PATCH - /api/logistica/tramos/{id}/iniciar (gateway)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: http://localhost:8080/api/logistica/tramos/2/iniciar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

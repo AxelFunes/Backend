@@ -1,0 +1,29 @@
+meta {
+  name: PATCH - /api/solicitudes/{solicitudId}/ruta (gateway)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: http://localhost:8080/api/solicitudes/1/ruta
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "idRuta":2
+  }
+}
+
+settings {
+  encodeUrl: true
+}

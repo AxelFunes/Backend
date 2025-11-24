@@ -1,0 +1,24 @@
+meta {
+  name: GET - /api/flota/camiones/aptos (gateway)
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:8080/api/flota/camiones/aptos?peso=0&volumen=0
+  body: none
+  auth: bearer
+}
+
+params:query {
+  peso: 0
+  volumen: 0
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

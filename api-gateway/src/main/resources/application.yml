@@ -1,0 +1,5 @@
+services:
+  solicitudes-base-url: http://localhost:8081
+  logistica-base-url:   http://localhost:8082
+  flota-base-url:       http://localhost:8083
+  tarifas-base-url:     http://localhost:8084

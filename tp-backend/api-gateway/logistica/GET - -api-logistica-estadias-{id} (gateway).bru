@@ -1,0 +1,19 @@
+meta {
+  name: GET - /api/logistica/estadias/{id} (gateway)
+  type: http
+  seq: 14
+}
+
+get {
+  url: http://localhost:8080/api/logistica/estadias/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

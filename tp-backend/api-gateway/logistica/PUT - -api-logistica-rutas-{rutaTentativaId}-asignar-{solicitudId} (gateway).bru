@@ -1,0 +1,19 @@
+meta {
+  name: PUT - /api/logistica/rutas/{rutaTentativaId}/asignar/{solicitudId} (gateway)
+  type: http
+  seq: 3
+}
+
+put {
+  url: http://localhost:8080/api/logistica/rutas/2/asignar/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: 
+}
+
+settings {
+  encodeUrl: true
+}

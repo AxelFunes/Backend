@@ -1,0 +1,30 @@
+meta {
+  name: POST - /api/tarifas (gateway)
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/tarifas
+  body: json
+  auth: bearer
+}
+
+headers {
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: 
+}
+
+body:json {
+  {
+    "nombre": "tarifaX",
+    "valor": 100
+  }
+}
+
+settings {
+  encodeUrl: true
+}
